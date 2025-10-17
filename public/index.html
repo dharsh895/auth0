@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Auth0 Express Demo</title>
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.2/auth0-spa-js.production.js"></script>
+</head>
+<body>
+  <!-- <h2>Auth0 + Express JWT Demo</h2>
+  <button id="login">Login</button>
+  <button id="logout" style="display:none;">Logout</button>
+  <button id="public">Public API</button>
+  <button id="private" disabled>Private API</button>
+  <pre id="output"></pre>
+
+  <script>
+    const cfg = {
+      domain: "dev-zmgrvefebrv64hik.us.auth0.com",
+      clientId: "PyIle3AeK1mRlGwZTYXL6jqT6p3AlfNM",
+      audience: "https://exam"
+    };
+    let auth0;
+    (async () => {
+      auth0 = await createAuth0Client({
+        domain: cfg.domain,
+        clientId: cfg.clientId,
+        authorizationParams: { audience: cfg.audience, redirect_uri: window.location.origin }
+      });
+
+      if (window.location.search.includes("code="))
+        await auth0.handleRedirectCallback(), history.replaceState({}, "", "/");
+
+      const loggedIn = await auth0.isAuthenticated();
+      document.getElementById("login").style.display = loggedIn ? "none" : "inline";
+      document.getElementById("logout").style.display = loggedIn ? "inline" : "none";
+      document.getElementById("private").disabled = !loggedIn;
+    })();
+
+    document.getElementById("login").onclick = () => auth0.loginWithRedirect();
+    document.getElementById("logout").onclick = () => auth0.logout({ logoutParams: { returnTo: location.origin } });
+
+    async function call(endpoint, auth = false) {
+      const opts = auth ? { headers: { Authorization: `Bearer ${await auth0.getTokenSilently()}` } } : {};
+      const res = await fetch(endpoint, opts);
+      document.getElementById("output").textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    document.getElementById("public").onclick = () => call("/public");
+    document.getElementById("private").onclick = () => call("/private", true);
+  </script> -->
+
+<button onclick="login()">Login</button>
+<script>
+async function login() {
+  const auth0 = await createAuth0Client({
+    domain: "dev-zmgrvefebrv64hik.us.auth0.com",
+    client_id: "nVtoeJdlXmLRkEnwz2IlF4lu74O1FjDW",
+    authorizationParams: {
+      audience: "https://exam",
+      redirect_uri: window.location.origin
+    }
+  });
+  await auth0.loginWithRedirect();
+}
+</script>
+
+</body>
+</html>
